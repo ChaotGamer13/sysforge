@@ -117,7 +117,7 @@ export function CommandPalette({
           </button>
         </div>
 
-        <div className="max-h-[380px] overflow-y-auto p-1.5">
+        <div className="max-h-[24rem] overflow-y-auto p-1.5">
           {results.length === 0 ? (
             <div className="px-4 py-8 text-center text-xs text-[var(--sf-text-muted)]">
               Kein passendes Tool gefunden für „{query}“.
@@ -143,9 +143,7 @@ export function CommandPalette({
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-surface-2)] text-[var(--sf-accent)]">
-                      <Icon className="h-4 w-4" />
-                    </div>
+                    <Icon className="h-4 w-4 shrink-0 text-[var(--sf-text-muted)]" />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="truncate text-sm font-medium">{tool.name}</span>
@@ -160,7 +158,7 @@ export function CommandPalette({
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     {category && (
-                      <span className="rounded border border-[var(--sf-border)] bg-[var(--sf-bg)] px-1.5 py-0.5 text-[10px] text-[var(--sf-text-muted)]">
+                      <span className="rounded border border-[var(--sf-border)] bg-[var(--sf-bg)] px-1.5 py-0.5 text-[0.625rem] text-[var(--sf-text-muted)]">
                         {category.shortName}
                       </span>
                     )}
@@ -172,7 +170,7 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[var(--sf-border)] bg-[var(--sf-bg)] px-3.5 py-2 text-[11px] text-[var(--sf-text-subtle)]">
+        <div className="flex items-center justify-between border-t border-[var(--sf-border)] bg-[var(--sf-bg)] px-3.5 py-2 text-[0.6875rem] text-[var(--sf-text-subtle)]">
           <span>↑↓ Navigieren · Enter Öffnen</span>
           <span>Esc Schließen</span>
         </div>

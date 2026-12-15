@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Clock, Pause, Play } from 'lucide-react';
-import { CopyButton } from '../../components/CopyButton';
+import { CopyButton } from '../../components/ui';
 
 const LOCAL_FORMATTER = new Intl.DateTimeFormat('de-DE', {
   dateStyle: 'full',
@@ -109,7 +109,7 @@ export function TimestampConverterTool() {
         />
 
         {parsedFromUnix ? (
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 min-[860px]:grid-cols-2">
             <div className="rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-bg)] p-3">
               <div className="flex items-center justify-between text-[11px] text-[var(--sf-text-subtle)]">
                 <span>ISO-8601 (UTC)</span>
@@ -136,7 +136,7 @@ export function TimestampConverterTool() {
         <label className="block text-xs font-semibold text-[var(--sf-text)]">
           ISO-8601 / Datum → Unix-Timestamp
         </label>
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2.5 min-[860px]:grid-cols-2">
           <input
             type="text"
             value={isoInput}
@@ -157,7 +157,7 @@ export function TimestampConverterTool() {
         </div>
 
         {parsedFromIso ? (
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 min-[860px]:grid-cols-2">
             <div className="flex items-center justify-between rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-bg)] p-3">
               <div>
                 <div className="text-[11px] text-[var(--sf-text-subtle)]">Unix (Sekunden)</div>

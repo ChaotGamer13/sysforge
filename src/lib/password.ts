@@ -1,3 +1,5 @@
+import { bytesToHex } from '../utils/bytes';
+
 export interface PasswordOptions {
   length: number;
   uppercase: boolean;
@@ -56,7 +58,7 @@ export function generateSecureHexToken(byteLength: number): string {
   const clamped = Math.max(1, Math.min(256, byteLength));
   const bytes = new Uint8Array(clamped);
   crypto.getRandomValues(bytes);
-  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return bytesToHex(bytes);
 }
 
 export function calculateEntropyBits(length: number, poolSize: number): number {

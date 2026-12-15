@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CopyButton } from '../../components/CopyButton';
+import { CopyButton, ToolSection } from '../../components/ui';
 import {
   convertStorageValue,
   formatStorageNumber,
@@ -18,11 +18,10 @@ export function StorageConverterTool() {
   const binaryUnits = STORAGE_UNITS.filter((u) => u.group === 'binary');
 
   const renderGroup = (title: string, subtitle: string, units: typeof STORAGE_UNITS) => (
-    <div className="sf-card overflow-hidden">
-      <div className="flex items-center justify-between border-b border-[var(--sf-border)] bg-[var(--sf-surface-2)] px-4 py-2">
-        <span className="text-xs font-semibold text-[var(--sf-text)]">{title}</span>
-        <span className="text-[11px] text-[var(--sf-text-subtle)]">{subtitle}</span>
-      </div>
+    <ToolSection
+      title={title}
+      right={<span className="text-[0.6875rem] text-[var(--sf-text-subtle)]">{subtitle}</span>}
+    >
       <div className="divide-y divide-[var(--sf-border)]">
         {units.map((u) => {
           const val = converted ? formatStorageNumber(converted[u.id]) : '—';
@@ -30,8 +29,8 @@ export function StorageConverterTool() {
           return (
             <div
               key={u.id}
-              className={`flex items-center justify-between gap-3 px-4 py-2.5 text-xs ${
-                isSource ? 'bg-[var(--sf-accent-soft)]' : ''
+              className={`group flex items-center justify-between gap-3 px-3 py-1.5 text-xs ${
+                isSource ? 'bg-[var(--sf-accent-soft)]' : 'hover:bg-[var(--sf-surface-2)]/50'
               }`}
             >
               <span className="text-[var(--sf-text-muted)]">{u.label}</span>
@@ -39,18 +38,24 @@ export function StorageConverterTool() {
                 <span className="sf-tabular font-mono font-semibold text-[var(--sf-text)]">
                   {val}
                 </span>
-                <CopyButton value={converted ? String(converted[u.id]) : ''} label="" className="px-1.5 py-1" />
+                <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                  <CopyButton
+                    value={converted ? String(converted[u.id]) : ''}
+                    label=""
+                    className="px-1.5 py-0.5"
+                  />
+                </span>
               </div>
             </div>
           );
         })}
       </div>
-    </div>
+    </ToolSection>
   );
 
   return (
-    <div className="space-y-4">
-      <div className="sf-card p-4">
+    <div className="space-y-3">
+      <div className="sf-input-zone p-3">
         <label className="mb-1.5 block text-xs font-medium text-[var(--sf-text-muted)]">
           Eingabewert &amp; Ausgangseinheit
         </label>
@@ -79,7 +84,7 @@ export function StorageConverterTool() {
 
       {renderGroup('Basis', 'Bit & Byte', baseUnits)}
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 min-[860px]:grid-cols-2">
         {renderGroup('Dezimal (SI)', 'Basis 1000 (Festplatten, Netzwerk)', decimalUnits)}
         {renderGroup('Binär (IEC)', 'Basis 1024 (RAM, Betriebssysteme)', binaryUnits)}
       </div>

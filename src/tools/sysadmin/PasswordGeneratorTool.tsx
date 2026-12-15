@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { CopyButton } from '../../components/CopyButton';
+import { CopyButton } from '../../components/ui';
 import {
   buildCharset,
   calculateEntropyBits,

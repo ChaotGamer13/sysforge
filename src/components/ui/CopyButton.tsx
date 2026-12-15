@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 
 interface CopyButtonProps {
@@ -8,17 +8,40 @@ interface CopyButtonProps {
   disabled?: boolean;
 }
 
-export function CopyButton({ value, label = 'Kopieren', className = '', disabled = false }: CopyButtonProps) {
+export function CopyButton({
+  value,
+  label = 'Kopieren',
+  className = '',
+  disabled = false,
+}: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const scheduleReset = () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    setCopied(true);
+    timerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      timerRef.current = null;
+    }, 1400);
+  };
 
   const handleCopy = async () => {
     if (!value || disabled) return;
     try {
       await navigator.clipboard.writeText(value);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
+      scheduleReset();
     } catch {
-      // Fallback for restricted clipboard contexts
       const el = document.createElement('textarea');
       el.value = value;
       el.style.position = 'fixed';
@@ -27,8 +50,7 @@ export function CopyButton({ value, label = 'Kopieren', className = '', disabled
       el.select();
       document.execCommand('copy');
       document.body.removeChild(el);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
+      scheduleReset();
     }
   };
 
@@ -38,17 +60,17 @@ export function CopyButton({ value, label = 'Kopieren', className = '', disabled
       onClick={() => void handleCopy()}
       disabled={disabled || !value}
       className={`sf-btn ${className}`}
-      title={label}
+      title={label || 'Kopieren'}
     >
       {copied ? (
         <>
           <Check className="h-3.5 w-3.5 text-[var(--sf-success)]" />
-          <span>Kopiert</span>
+          {label ? <span>Kopiert</span> : null}
         </>
       ) : (
         <>
           <Copy className="h-3.5 w-3.5" />
-          <span>{label}</span>
+          {label ? <span>{label}</span> : null}
         </>
       )}
     </button>

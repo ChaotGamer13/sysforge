@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CopyButton } from '../../components/CopyButton';
+import { CopyButton } from '../../components/ui';
 import {
   chmodToOctal,
   chmodToSymbolic,
@@ -73,56 +73,56 @@ export function ChmodCalculatorTool() {
 
   return (
     <div className="space-y-4">
-      {/* Outputs & Direct Inputs */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="sf-card p-3.5">
-          <div className="mb-1.5 flex items-center justify-between">
-            <label className="text-[11px] font-medium text-[var(--sf-text-subtle)]">Oktal</label>
-            <CopyButton value={octal} label="" className="px-2 py-0.5" />
+      {/* Input / Direct Edit Zone */}
+      <div className="sf-input-zone grid grid-cols-1 gap-3 p-3 min-[860px]:grid-cols-3">
+        <div>
+          <div className="mb-1 flex items-center justify-between">
+            <label className="text-[11px] font-medium text-[var(--sf-text-muted)]">Oktal</label>
+            <CopyButton value={octal} label="" className="px-1.5 py-0.5" />
           </div>
           <input
             type="text"
             value={octalDraft}
             onChange={(e) => handleOctalChange(e.target.value)}
             maxLength={4}
-            className="sf-input sf-tabular w-full font-mono text-base font-semibold"
+            className="sf-input sf-tabular w-full py-1.5 font-mono text-sm font-semibold"
           />
         </div>
 
-        <div className="sf-card p-3.5">
-          <div className="mb-1.5 flex items-center justify-between">
-            <label className="text-[11px] font-medium text-[var(--sf-text-subtle)]">Symbolisch</label>
-            <CopyButton value={symbolic} label="" className="px-2 py-0.5" />
+        <div>
+          <div className="mb-1 flex items-center justify-between">
+            <label className="text-[11px] font-medium text-[var(--sf-text-muted)]">Symbolisch</label>
+            <CopyButton value={symbolic} label="" className="px-1.5 py-0.5" />
           </div>
           <input
             type="text"
             value={symbolicDraft}
             onChange={(e) => handleSymbolicChange(e.target.value)}
             maxLength={10}
-            className="sf-input sf-tabular w-full font-mono text-base font-semibold"
+            className="sf-input sf-tabular w-full py-1.5 font-mono text-sm font-semibold"
           />
         </div>
 
-        <div className="sf-card p-3.5">
-          <div className="mb-1.5 flex items-center justify-between">
-            <span className="text-[11px] font-medium text-[var(--sf-text-subtle)]">Befehl</span>
-            <CopyButton value={command} label="Kopieren" className="px-2 py-0.5" />
+        <div>
+          <div className="mb-1 flex items-center justify-between">
+            <span className="text-[11px] font-medium text-[var(--sf-text-muted)]">Befehl</span>
+            <CopyButton value={command} label="Kopieren" className="px-1.5 py-0.5" />
           </div>
-          <div className="sf-tabular rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-bg)] px-3 py-2 font-mono text-sm text-[var(--sf-accent)]">
+          <div className="sf-tabular rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-bg)] px-2.5 py-1.5 font-mono text-sm text-[var(--sf-text)]">
             {command}
           </div>
         </div>
       </div>
 
       {/* Interactive Matrix */}
-      <div className="sf-card overflow-hidden">
+      <div className="sf-result-zone">
         <table className="w-full border-collapse text-left text-xs">
           <thead>
             <tr className="border-b border-[var(--sf-border)] bg-[var(--sf-surface-2)] text-[11px] uppercase tracking-wider text-[var(--sf-text-subtle)]">
-              <th className="px-4 py-2.5">Ebene</th>
-              <th className="px-4 py-2.5 text-center">Read (4)</th>
-              <th className="px-4 py-2.5 text-center">Write (2)</th>
-              <th className="px-4 py-2.5 text-center">Execute (1)</th>
+              <th className="px-3 py-1.5">Ebene</th>
+              <th className="px-3 py-1.5 text-center">Read (4)</th>
+              <th className="px-3 py-1.5 text-center">Write (2)</th>
+              <th className="px-3 py-1.5 text-center">Execute (1)</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--sf-border)]">
@@ -133,15 +133,15 @@ export function ChmodCalculatorTool() {
                 { key: 'others', label: 'Others (Andere)' },
               ] as const
             ).map((row) => (
-              <tr key={row.key}>
-                <td className="px-4 py-3 font-medium text-[var(--sf-text)]">{row.label}</td>
+              <tr key={row.key} className="hover:bg-[var(--sf-surface-2)]/50">
+                <td className="px-3 py-1.5 font-medium text-[var(--sf-text)]">{row.label}</td>
                 {(['read', 'write', 'execute'] as const).map((perm) => (
-                  <td key={perm} className="px-4 py-3 text-center">
+                  <td key={perm} className="px-3 py-1.5 text-center">
                     <input
                       type="checkbox"
                       checked={state[row.key][perm]}
                       onChange={() => togglePerm(row.key, perm)}
-                      className="h-4 w-4 accent-[var(--sf-accent)] cursor-pointer"
+                      className="h-3.5 w-3.5 accent-[var(--sf-accent)] cursor-pointer"
                     />
                   </td>
                 ))}
@@ -152,7 +152,7 @@ export function ChmodCalculatorTool() {
       </div>
 
       {/* Special Bits & Presets */}
-      <div className="sf-card flex flex-wrap items-center justify-between gap-4 p-4">
+      <div className="sf-card flex flex-wrap items-center justify-between gap-3 px-3 py-2.5">
         <div className="flex flex-wrap items-center gap-4 text-xs">
           <span className="font-medium text-[var(--sf-text-muted)]">Spezial-Bits:</span>
           {(

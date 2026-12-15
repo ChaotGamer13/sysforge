@@ -38,7 +38,7 @@ export function BandwidthCalculatorTool() {
   return (
     <div className="space-y-4">
       <div className="sf-card p-4 space-y-4">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 min-[860px]:grid-cols-2">
           <div>
             <label className="mb-1.5 block text-xs font-medium text-[var(--sf-text-muted)]">
               Dateigröße / Datenvolumen
@@ -131,7 +131,7 @@ export function BandwidthCalculatorTool() {
       </div>
 
       {result ? (
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 min-[860px]:grid-cols-3">
           <div className="sf-card p-4">
             <div className="text-[11px] text-[var(--sf-text-subtle)]">Geschätzte Übertragungsdauer</div>
             <div className="sf-tabular mt-1.5 font-mono text-2xl font-semibold text-[var(--sf-accent)]">

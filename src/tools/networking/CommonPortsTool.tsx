@@ -117,17 +117,17 @@ export function CommonPortsTool() {
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[var(--sf-border)] bg-[var(--sf-surface-2)] text-[11px] uppercase tracking-wider text-[var(--sf-text-subtle)]">
-                <th className="px-4 py-2.5 font-semibold">Port</th>
-                <th className="px-4 py-2.5 font-semibold">Protokoll</th>
-                <th className="px-4 py-2.5 font-semibold">Dienst</th>
-                <th className="px-4 py-2.5 font-semibold">Kategorie</th>
-                <th className="px-4 py-2.5 font-semibold">Beschreibung</th>
+                <th className="px-3 py-1.5 font-semibold">Port</th>
+                <th className="px-3 py-1.5 font-semibold">Protokoll</th>
+                <th className="px-3 py-1.5 font-semibold">Dienst</th>
+                <th className="px-3 py-1.5 font-semibold">Kategorie</th>
+                <th className="px-3 py-1.5 font-semibold">Beschreibung</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--sf-border)]">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-[var(--sf-text-muted)]">
+                  <td colSpan={5} className="px-3 py-6 text-center text-[var(--sf-text-muted)]">
                     Keine passenden Ports gefunden.
                   </td>
                 </tr>
@@ -137,21 +137,21 @@ export function CommonPortsTool() {
                     key={`${entry.port}-${entry.service}`}
                     className="hover:bg-[var(--sf-surface-2)]/60"
                   >
-                    <td className="sf-tabular whitespace-nowrap px-4 py-2.5 font-mono font-semibold text-[var(--sf-accent)]">
+                    <td className="sf-tabular whitespace-nowrap px-3 py-1.5 font-mono font-semibold text-[var(--sf-text)]">
                       {entry.port}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-2.5">
+                    <td className="whitespace-nowrap px-3 py-1.5">
                       <span className="rounded border border-[var(--sf-border)] bg-[var(--sf-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--sf-text-muted)]">
                         {entry.protocol}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-2.5 font-medium text-[var(--sf-text)]">
+                    <td className="whitespace-nowrap px-3 py-1.5 font-medium text-[var(--sf-text)]">
                       {entry.service}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-2.5 text-[var(--sf-text-muted)]">
+                    <td className="whitespace-nowrap px-3 py-1.5 text-[var(--sf-text-muted)]">
                       {entry.category}
                     </td>
-                    <td className="px-4 py-2.5 text-[var(--sf-text-muted)]">{entry.description}</td>
+                    <td className="px-3 py-1.5 text-[var(--sf-text-muted)]">{entry.description}</td>
                   </tr>
                 ))
               )}

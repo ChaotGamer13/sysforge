@@ -5,6 +5,7 @@ import {
   Clock,
   Code2,
   FileDiff,
+  FileKey2,
   Gauge,
   HardDrive,
   Hash,
@@ -14,12 +15,13 @@ import {
   Server,
   ShieldCheck,
   TableProperties,
-  Terminal,
+  TicketCheck,
 } from 'lucide-react';
 import type { ToolCategory, ToolCategoryId, ToolDefinition } from '../types/tools';
 import { Base64UrlTool } from './coding/Base64UrlTool';
 import { HashGeneratorTool } from './coding/HashGeneratorTool';
 import { JsonYamlTool } from './coding/JsonYamlTool';
+import { JwtDecoderTool } from './coding/JwtDecoderTool';
 import { StorageConverterTool } from './desktop/StorageConverterTool';
 import { TextDiffTool } from './desktop/TextDiffTool';
 import { TimestampConverterTool } from './desktop/TimestampConverterTool';
@@ -29,6 +31,7 @@ import { Ipv4SubnetTool } from './networking/Ipv4SubnetTool';
 import { ChmodCalculatorTool } from './sysadmin/ChmodCalculatorTool';
 import { CronParserTool } from './sysadmin/CronParserTool';
 import { PasswordGeneratorTool } from './sysadmin/PasswordGeneratorTool';
+import { X509InspectorTool } from './sysadmin/X509InspectorTool';
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
   {
@@ -119,8 +122,26 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['passwort', 'password', 'token', 'key', 'secret', 'crypto', 'entropie', 'zufall'],
     component: PasswordGeneratorTool,
   },
+  {
+    id: 'x509-inspector',
+    name: 'X.509 / PEM Certificate Inspector',
+    shortDescription: 'SSL/TLS-Zertifikate (.pem/.crt) lokal parsen: Subject, Issuer, SANs, Ablauf & SHA-256.',
+    category: 'sysadmin',
+    icon: FileKey2,
+    keywords: ['x509', 'pem', 'crt', 'ssl', 'tls', 'zertifikat', 'certificate', 'san', 'fingerprint'],
+    component: X509InspectorTool,
+  },
 
   // 3) Coding & Data
+  {
+    id: 'jwt-decoder',
+    name: 'JWT Decoder & Inspector',
+    shortDescription: 'Header, Payload & Algorithmus lokal dekodieren inkl. Ablaufprüfung (exp/iat/nbf).',
+    category: 'coding',
+    icon: TicketCheck,
+    keywords: ['jwt', 'json web token', 'bearer', 'auth', 'claims', 'exp', 'base64url'],
+    component: JwtDecoderTool,
+  },
   {
     id: 'json-yaml-formatter',
     name: 'JSON / YAML Formatter',
@@ -192,5 +213,3 @@ export function getCategoryById(id: ToolCategoryId): ToolCategory | undefined {
 export function getToolsByCategory(categoryId: ToolCategoryId): ToolDefinition[] {
   return TOOLS.filter((t) => t.category === categoryId);
 }
-
-export const APP_ICON = Terminal;

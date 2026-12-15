@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { diffLines } from 'diff';
-import { ArrowLeftRight, Trash2 } from 'lucide-react';
+import { ArrowLeftRight, Trash2, Upload } from 'lucide-react';
+import { FileDropZone } from '../../components/ui';
 
 interface SideBySideRow {
   leftNumber: number | null;
@@ -29,6 +30,19 @@ const SAMPLE_RIGHT = `server {
 export function TextDiffTool() {
   const [leftText, setLeftText] = useState(SAMPLE_LEFT);
   const [rightText, setRightText] = useState(SAMPLE_RIGHT);
+  const [leftLabel, setLeftLabel] = useState<string | null>(null);
+  const [rightLabel, setRightLabel] = useState<string | null>(null);
+
+  const loadDroppedFile = async (file: File, side: 'left' | 'right') => {
+    const content = await file.text();
+    if (side === 'left') {
+      setLeftText(content);
+      setLeftLabel(file.name);
+    } else {
+      setRightText(content);
+      setRightLabel(file.name);
+    }
+  };
 
   const { rows, addedCount, removedCount } = useMemo(() => {
     const changes = diffLines(leftText, rightText);
@@ -150,41 +164,91 @@ export function TextDiffTool() {
         </div>
       </div>
 
-      {/* Inputs */}
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        <div className="sf-card p-3 space-y-1.5">
-          <label className="block text-xs font-medium text-[var(--sf-text-muted)]">
-            Original (Links)
-          </label>
+      {/* Inputs with File Drag & Drop */}
+      <div className="grid grid-cols-1 gap-3 min-[860px]:grid-cols-2">
+        <FileDropZone
+          onFileDrop={(file) => void loadDroppedFile(file, 'left')}
+          className="p-3 space-y-1.5"
+        >
+          <div className="flex items-center justify-between">
+            <label className="flex items-center gap-1.5 text-xs font-medium text-[var(--sf-text-muted)]">
+              <Upload className="h-3 w-3" />
+              <span>Original (Links){leftLabel ? ` · ${leftLabel}` : ''}</span>
+            </label>
+            <label className="text-[11px] text-[var(--sf-text-subtle)] hover:text-[var(--sf-text)] cursor-pointer">
+              Datei laden
+              <input
+                type="file"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) {
+                    void f.text().then((txt) => {
+                      setLeftText(txt);
+                      setLeftLabel(f.name);
+                    });
+                  }
+                }}
+              />
+            </label>
+          </div>
           <textarea
             value={leftText}
-            onChange={(e) => setLeftText(e.target.value)}
+            onChange={(e) => {
+              setLeftText(e.target.value);
+              setLeftLabel(null);
+            }}
             rows={7}
             spellCheck={false}
             className="w-full resize-y rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-bg)] p-2.5 font-mono text-xs text-[var(--sf-text)] focus:border-[var(--sf-accent)] focus:outline-none"
           />
-        </div>
-        <div className="sf-card p-3 space-y-1.5">
-          <label className="block text-xs font-medium text-[var(--sf-text-muted)]">
-            Geändert (Rechts)
-          </label>
+        </FileDropZone>
+        <FileDropZone
+          onFileDrop={(file) => void loadDroppedFile(file, 'right')}
+          className="p-3 space-y-1.5"
+        >
+          <div className="flex items-center justify-between">
+            <label className="flex items-center gap-1.5 text-xs font-medium text-[var(--sf-text-muted)]">
+              <Upload className="h-3 w-3" />
+              <span>Geändert (Rechts){rightLabel ? ` · ${rightLabel}` : ''}</span>
+            </label>
+            <label className="text-[11px] text-[var(--sf-text-subtle)] hover:text-[var(--sf-text)] cursor-pointer">
+              Datei laden
+              <input
+                type="file"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) {
+                    void f.text().then((txt) => {
+                      setRightText(txt);
+                      setRightLabel(f.name);
+                    });
+                  }
+                }}
+              />
+            </label>
+          </div>
           <textarea
             value={rightText}
-            onChange={(e) => setRightText(e.target.value)}
+            onChange={(e) => {
+              setRightText(e.target.value);
+              setRightLabel(null);
+            }}
             rows={7}
             spellCheck={false}
             className="w-full resize-y rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-bg)] p-2.5 font-mono text-xs text-[var(--sf-text)] focus:border-[var(--sf-accent)] focus:outline-none"
           />
-        </div>
+        </FileDropZone>
       </div>
 
       {/* Side-by-Side Diff Output */}
       <div className="sf-card overflow-hidden">
-        <div className="grid grid-cols-2 border-b border-[var(--sf-border)] bg-[var(--sf-surface-2)] text-[11px] font-semibold uppercase tracking-wider text-[var(--sf-text-subtle)]">
-          <div className="border-r border-[var(--sf-border)] px-3 py-2">Original</div>
-          <div className="px-3 py-2">Geändert</div>
+        <div className="grid grid-cols-1 border-b border-[var(--sf-border)] bg-[var(--sf-surface-2)] text-[0.6875rem] font-semibold uppercase tracking-wider text-[var(--sf-text-subtle)] min-[860px]:grid-cols-2">
+          <div className="border-b border-[var(--sf-border)] px-3 py-1.5 min-[860px]:border-b-0 min-[860px]:border-r">Original</div>
+          <div className="px-3 py-1.5">Geändert</div>
         </div>
-        <div className="max-h-[420px] overflow-auto font-mono text-xs">
+        <div className="max-h-[26rem] overflow-auto font-mono text-xs">
           {rows.length === 0 ? (
             <div className="px-4 py-8 text-center text-[var(--sf-text-muted)]">
               Beide Felder sind leer.
@@ -193,10 +257,10 @@ export function TextDiffTool() {
             rows.map((row, idx) => (
               <div
                 key={idx}
-                className="grid grid-cols-2 border-b border-[var(--sf-border)]/50 last:border-b-0"
+                className="grid grid-cols-1 border-b border-[var(--sf-border)]/50 last:border-b-0 min-[860px]:grid-cols-2"
               >
                 <div
-                  className={`flex border-r border-[var(--sf-border)] ${
+                  className={`flex min-[860px]:border-r border-[var(--sf-border)] ${
                     row.leftType === 'removed'
                       ? 'bg-[var(--sf-danger-soft)]'
                       : row.leftType === 'empty'

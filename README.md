@@ -4,33 +4,33 @@ Datenschutzkonforme, komplett offline-fähige Open-Source-Desktop-Toolbox für S
 
 ## Architektur & Datenschutz
 
-- **Desktop-Plattform**: Electron + React 19 + TypeScript (Strict Mode) + Vite + Tailwind CSS v4 (Fallback, da Rust/Cargo in der Build-Umgebung nicht installiert war).
-- **100 % Offline**: Alle Icons (`lucide-react`) und Schriftarten (`@fontsource/inter`, `@fontsource/jetbrains-mono`) sind lokal gebündelt. Der Electron-Main-Prozess blockiert in Produktion jegliche ausgehenden Netzwerkverbindungen.
-- **RAM-only für Eingaben**: Sensible Tool-Eingaben (Passwörter, Keys, JSON/YAML-Configs, Diff-Texte, Hashes) bleiben ausschließlich im flüchtigen RAM-State und werden niemals persistiert.
-- **Lokale UI-Präferenzen**: Nur das Theme (Dark/Light), das gewählte Startseiten-Layout, der Sidebar-Status sowie die Liste angepinnter Tool-IDs werden lokal gespeichert.
+- **Desktop-Plattform**: Tauri v2 + React 19 + TypeScript (Strict Mode) + Vite + Tailwind CSS v4.
+- **100 % Offline**: Alle Icons (`lucide-react`) und Schriftarten (`@fontsource/inter`, `@fontsource/jetbrains-mono`) sind lokal gebündelt. Strikte CSP ohne externe Domains.
+- **RAM-only für Eingaben**: Sensible Tool-Eingaben (Passwörter, Keys, JWTs, Zertifikate, JSON/YAML-Configs, Diff-Texte, Hashes) bleiben ausschließlich im flüchtigen RAM-State und werden niemals persistiert.
+- **Lokale UI-Präferenzen**: Nur Theme (Dark/Light), Startseiten-Layout, Sidebar-Status, angepinnte Tool-IDs und optionaler UI-Zoom werden lokal gespeichert.
+- **Adaptive Viewport Scaling**: Automatische `rem`-Skalierung (`12.5px`–`16.5px` je nach Fenstergröße) plus optionaler Fein-Zoom (`Strg + +` / `Strg + -` / `Strg + 0`).
 
-## Enthaltene Tools (12 MVP-Tools in 4 Kategorien)
+## Enthaltene Tools (14 Offline-Tools in 4 Kategorien)
 
 1. **Networking**: IPv4 Subnet / CIDR Calculator · Common Ports & Protocols · Bandwidth & Transfer Time
-2. **Sysadmin & Linux**: Linux Chmod Calculator · Cron Expression Parser · Secure Password & Token Generator
-3. **Coding & Data**: JSON / YAML Formatter & Validator · Hash & Checksum Generator (SHA-1/256/512) · Base64 & URL Encoder/Decoder
-4. **Desktop & Utilities**: Storage & Byte Unit Converter (SI vs. IEC) · Unix Timestamp & ISO-8601 Converter · Text & Config Diff Viewer
+2. **Sysadmin & Linux**: Linux Chmod Calculator · Cron Expression Parser · Secure Password & Token Generator · X.509 / PEM Certificate Inspector
+3. **Coding & Data**: JWT Decoder & Inspector · JSON / YAML Formatter & Validator · Hash & Checksum Generator (Text & Datei) · Base64 & URL Encoder/Decoder
+4. **Desktop & Utilities**: Storage & Byte Unit Converter (SI vs. IEC) · Unix Timestamp & ISO-8601 Converter · Text & Config Diff Viewer (Text & Datei)
 
-## Startseiten-Layouts & Bedienung
+## Tastenkürzel
 
-- **Kategorien (Standard)**: Angepinnte Favoriten (optional) oben + 4 klare Kategorie-Karten darunter.
-- **Alle Tools**: Alle Tools nach Kategorien gruppiert direkt per 1-Klick erreichbar.
-- **Pinned-Dashboard**: Persönlicher Schnellzugriff mit eingebetteter Schnellstart-Ansicht direkt auf der Startseite.
-- **Tastatur**: `Strg + K` / `Cmd + K` öffnet die Command Palette, `Esc` führt zurück zur Übersicht.
+- `Strg + K` / `Cmd + K`: Command Palette (Schnellsuche)
+- `Esc`: Zurück zur Übersicht
+- `Strg + +` / `Strg + -` / `Strg + 0`: UI-Zoom +5 % / -5 % / Auto
+- `Strg + Shift + Entf`: Alle flüchtigen Tool-Eingaben im RAM leeren
 
 ## Entwicklung & Build
 
 ```bash
 npm install
-npm run desktop:dev   # Startet Vite + Electron Desktop-App
-npm run typecheck     # TypeScript Strict Mode Prüfung (Renderer + Electron)
-npm run test          # Vitest Unit-Tests
-npm run build         # Produktions-Build (Renderer + Electron)
-npm run package:win   # Windows-Installer & Portable (electron-builder)
-npm run package:linux # Linux AppImage & .deb (electron-builder)
+npm run typecheck     # TypeScript Strict Mode Prüfung
+npm test              # Vitest Unit-Tests
+npm run build         # Frontend-Produktions-Build
+npm run tauri:dev     # Startet die Tauri v2 Desktop-App im Dev-Modus
+npm run tauri:build   # Baut den nativen Tauri v2 Desktop-Installer
 ```

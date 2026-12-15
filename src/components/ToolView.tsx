@@ -1,4 +1,4 @@
-import { ArrowLeft, Pin, PinOff, Shield } from 'lucide-react';
+import { ArrowLeft, Pin, PinOff } from 'lucide-react';
 import type { ToolCategory, ToolDefinition } from '../types/tools';
 
 interface ToolViewProps {
@@ -22,84 +22,61 @@ export function ToolView({
   const ToolComponent = tool.component;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
-      {/* Tool Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--sf-border)] pb-4">
-        <div className="flex items-center gap-3">
+    <div className="mx-auto max-w-5xl space-y-4">
+      {/* Slim 40px Tool Header Bar */}
+      <div className="flex h-10 items-center justify-between gap-3 border-b border-[var(--sf-border)] pb-2">
+        <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
             onClick={onBack}
-            className="sf-btn"
+            className="sf-btn py-1 text-xs"
             title="Zurück zur Übersicht (Esc)"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Zurück</span>
           </button>
 
-          <div className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-surface-2)] text-[var(--sf-accent)]">
-            <Icon className="h-4.5 w-4.5" />
-          </div>
-
-          <div>
-            <div className="flex items-center gap-2 text-[11px] text-[var(--sf-text-subtle)]">
-              <button
-                type="button"
-                onClick={onBack}
-                className="hover:text-[var(--sf-text)] cursor-pointer"
-              >
-                Startseite
-              </button>
-              {category && (
-                <>
-                  <span>/</span>
-                  <button
-                    type="button"
-                    onClick={() => onSelectCategory(category.id)}
-                    className="hover:text-[var(--sf-text)] cursor-pointer"
-                  >
-                    {category.name}
-                  </button>
-                </>
-              )}
-            </div>
-            <h1 className="text-base font-semibold text-[var(--sf-text)]">{tool.name}</h1>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <span
-            className="hidden items-center gap-1.5 rounded-[6px] border border-[var(--sf-border)] bg-[var(--sf-surface)] px-2.5 py-1 text-[11px] text-[var(--sf-text-muted)] sm:inline-flex"
-            title="Eingaben bleiben ausschließlich im flüchtigen RAM-State und werden nie gespeichert."
-          >
-            <Shield className="h-3 w-3 text-[var(--sf-success)]" />
-            <span>RAM-only</span>
-          </span>
-
-          <button
-            type="button"
-            onClick={() => onTogglePin(tool.id)}
-            className={`sf-btn ${
-              isPinned
-                ? 'border-[var(--sf-accent)]/50 bg-[var(--sf-accent-soft)] text-[var(--sf-accent)]'
-                : ''
-            }`}
-          >
-            {isPinned ? (
+          <div className="flex min-w-0 items-center gap-1.5 text-xs text-[var(--sf-text-subtle)]">
+            {category && (
               <>
-                <PinOff className="h-3.5 w-3.5" />
-                <span>Angepinnt</span>
-              </>
-            ) : (
-              <>
-                <Pin className="h-3.5 w-3.5" />
-                <span>Anpinnen</span>
+                <button
+                  type="button"
+                  onClick={() => onSelectCategory(category.id)}
+                  className="hidden hover:text-[var(--sf-text)] sm:inline cursor-pointer"
+                >
+                  {category.shortName}
+                </button>
+                <span className="hidden sm:inline">/</span>
               </>
             )}
-          </button>
+            <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--sf-text-muted)]" />
+            <h1 className="truncate text-sm font-semibold text-[var(--sf-text)]">{tool.name}</h1>
+          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onTogglePin(tool.id)}
+          className={`sf-btn py-1 text-xs ${
+            isPinned
+              ? 'border-[var(--sf-accent)]/50 bg-[var(--sf-accent-soft)] text-[var(--sf-accent)]'
+              : ''
+          }`}
+        >
+          {isPinned ? (
+            <>
+              <PinOff className="h-3.5 w-3.5" />
+              <span>Angepinnt</span>
+            </>
+          ) : (
+            <>
+              <Pin className="h-3.5 w-3.5" />
+              <span>Anpinnen</span>
+            </>
+          )}
+        </button>
       </div>
 
-      {/* Tool Workspace */}
       <div>
         <ToolComponent />
       </div>

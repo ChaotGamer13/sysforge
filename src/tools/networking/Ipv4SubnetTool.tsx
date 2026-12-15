@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CopyButton } from '../../components/CopyButton';
+import { CopyButton, ErrorBanner } from '../../components/ui';
 import { calculateSubnet } from '../../lib/subnet';
 
 const PRESETS = ['192.168.1.10/24', '10.0.0.1/8', '172.16.40.5/20', '192.168.100.1/30', '10.10.10.1/31'];
@@ -24,8 +24,8 @@ export function Ipv4SubnetTool() {
   return (
     <div className="space-y-4">
       <div className="sf-card p-4 space-y-4">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="sm:col-span-2">
+        <div className="grid grid-cols-1 gap-3 min-[860px]:grid-cols-3">
+          <div className="min-[860px]:col-span-2">
             <label className="mb-1.5 block text-xs font-medium text-[var(--sf-text-muted)]">
               IPv4-Adresse (optional mit /CIDR)
             </label>
@@ -102,12 +102,10 @@ export function Ipv4SubnetTool() {
       </div>
 
       {'error' in result ? (
-        <div className="rounded-[8px] border border-[var(--sf-danger)]/40 bg-[var(--sf-danger-soft)] p-3.5 text-xs text-[var(--sf-danger)]">
-          {result.error}
-        </div>
+        <ErrorBanner message={result.error} />
       ) : (
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="space-y-3">
+          <div className="sf-result-zone divide-y divide-[var(--sf-border)]">
             {[
               { label: 'Netzwerkadresse', value: `${result.networkAddress}/${result.cidr}` },
               { label: 'Broadcast-Adresse', value: result.broadcastAddress },
@@ -118,41 +116,25 @@ export function Ipv4SubnetTool() {
                 label: 'Nutzbare Hosts / Gesamt',
                 value: `${result.usableHosts.toLocaleString('de-DE')} / ${result.totalAddresses.toLocaleString('de-DE')}`,
               },
+              { label: 'Bereichs-Klassifizierung', value: result.scope },
+              { label: 'IP (Binär)', value: result.ipBinary },
+              { label: 'Maske (Binär)', value: result.maskBinary },
             ].map((item) => (
               <div
                 key={item.label}
-                className="sf-card flex items-start justify-between gap-2 p-3.5"
+                className="group flex items-center justify-between gap-3 px-3 py-1.5 text-xs hover:bg-[var(--sf-surface-2)]/50"
               >
-                <div className="min-w-0">
-                  <div className="text-[11px] text-[var(--sf-text-subtle)]">{item.label}</div>
-                  <div className="sf-tabular mt-1 truncate font-mono text-sm font-semibold text-[var(--sf-text)]">
+                <span className="text-[var(--sf-text-muted)]">{item.label}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="sf-tabular truncate font-mono font-semibold text-[var(--sf-text)]">
                     {item.value}
-                  </div>
+                  </span>
+                  <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                    <CopyButton value={item.value} label="" className="px-1.5 py-0.5" />
+                  </span>
                 </div>
-                <CopyButton value={item.value} label="" className="px-2 py-1" />
               </div>
             ))}
-          </div>
-
-          <div className="sf-card p-4 space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-[var(--sf-text-muted)]">
-                Bereichs-Klassifizierung
-              </span>
-              <span className="rounded border border-[var(--sf-border)] bg-[var(--sf-surface-2)] px-2 py-0.5 text-xs text-[var(--sf-text)]">
-                {result.scope}
-              </span>
-            </div>
-            <div className="grid grid-cols-1 gap-2 border-t border-[var(--sf-border)] pt-2.5 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[var(--sf-text-subtle)]">IP (Binär)</span>
-                <code className="sf-tabular font-mono text-[var(--sf-text)]">{result.ipBinary}</code>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[var(--sf-text-subtle)]">Maske (Binär)</span>
-                <code className="sf-tabular font-mono text-[var(--sf-text)]">{result.maskBinary}</code>
-              </div>
-            </div>
           </div>
         </div>
       )}

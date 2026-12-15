@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
+import { normalizeZoom, ZOOM_AUTO } from '../lib/viewportScale';
 import type { FrontpageLayout, ThemeMode, UiPreferences } from '../types/preferences';
 
 const STORAGE_KEY = 'sysforge.ui.preferences.v1';
+
+const ZOOM_PRESETS = [1.0, 0.9, 1.1, 1.2] as const;
 
 const DEFAULT_PREFERENCES: UiPreferences = {
   theme: 'dark',
   frontpageLayout: 'categories',
   pinnedToolIds: [],
   sidebarCollapsed: false,
+  uiZoom: ZOOM_AUTO,
 };
 
 function loadPreferences(validToolIds: Set<string>): UiPreferences {
@@ -24,6 +28,7 @@ function loadPreferences(validToolIds: Set<string>): UiPreferences {
         ? rec.frontpageLayout
         : 'categories';
     const sidebarCollapsed = typeof rec.sidebarCollapsed === 'boolean' ? rec.sidebarCollapsed : false;
+    const uiZoom = typeof rec.uiZoom === 'number' ? normalizeZoom(rec.uiZoom) : ZOOM_AUTO;
 
     const rawPins = Array.isArray(rec.pinnedToolIds) ? rec.pinnedToolIds : [];
     const seen = new Set<string>();
@@ -40,6 +45,7 @@ function loadPreferences(validToolIds: Set<string>): UiPreferences {
       frontpageLayout,
       pinnedToolIds,
       sidebarCollapsed,
+      uiZoom,
     };
   } catch {
     return DEFAULT_PREFERENCES;
@@ -80,6 +86,26 @@ export function usePreferences(validToolIds: Set<string>) {
 
   const toggleSidebar = useCallback(() => {
     setPreferences((prev) => ({ ...prev, sidebarCollapsed: !prev.sidebarCollapsed }));
+  }, []);
+
+  const setUiZoom = useCallback((zoom: number) => {
+    setPreferences((prev) => ({ ...prev, uiZoom: normalizeZoom(zoom) }));
+  }, []);
+
+  const stepUiZoom = useCallback((delta: number) => {
+    setPreferences((prev) => ({ ...prev, uiZoom: normalizeZoom(prev.uiZoom + delta) }));
+  }, []);
+
+  const resetUiZoom = useCallback(() => {
+    setPreferences((prev) => ({ ...prev, uiZoom: ZOOM_AUTO }));
+  }, []);
+
+  const cycleUiZoom = useCallback(() => {
+    setPreferences((prev) => {
+      const idx = ZOOM_PRESETS.findIndex((p) => Math.abs(p - prev.uiZoom) < 0.001);
+      const next = idx === -1 ? ZOOM_AUTO : (ZOOM_PRESETS[(idx + 1) % ZOOM_PRESETS.length] ?? ZOOM_AUTO);
+      return { ...prev, uiZoom: next };
+    });
   }, []);
 
   const togglePin = useCallback((toolId: string) => {
@@ -131,6 +157,10 @@ export function usePreferences(validToolIds: Set<string>) {
     toggleTheme,
     setFrontpageLayout,
     toggleSidebar,
+    setUiZoom,
+    stepUiZoom,
+    resetUiZoom,
+    cycleUiZoom,
     togglePin,
     movePin,
     reorderPins,

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowDownUp, Trash2 } from 'lucide-react';
-import { CopyButton } from '../../components/CopyButton';
+import { CopyButton, ErrorBanner } from '../../components/ui';
 
 type CodecKind = 'base64' | 'url';
 type Direction = 'encode' | 'decode';
@@ -127,7 +127,7 @@ export function Base64UrlTool() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 min-[860px]:grid-cols-2">
         <div className="sf-card p-3.5 space-y-2">
           <div className="text-xs font-medium text-[var(--sf-text-muted)]">Eingabe</div>
           <textarea
@@ -145,9 +145,7 @@ export function Base64UrlTool() {
             <CopyButton value={result.value} disabled={Boolean(result.error)} />
           </div>
           {result.error ? (
-            <div className="rounded-[6px] border border-[var(--sf-danger)]/40 bg-[var(--sf-danger-soft)] p-3 font-mono text-xs text-[var(--sf-danger)]">
-              {result.error}
-            </div>
+            <ErrorBanner message={result.error} className="font-mono" />
           ) : (
             <textarea
               readOnly

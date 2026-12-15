@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ErrorBanner, ToolSection } from '../../components/ui';
 import { parseCronExpression } from '../../lib/cron';
 
 const CRON_PRESETS = [
@@ -87,13 +88,11 @@ export function CronParserTool() {
       </div>
 
       {!result.valid ? (
-        <div className="rounded-[8px] border border-[var(--sf-danger)]/40 bg-[var(--sf-danger-soft)] p-3.5 text-xs text-[var(--sf-danger)]">
-          {result.error}
-        </div>
+        <ErrorBanner message={result.error ?? 'Ungültiger Cron-Ausdruck.'} />
       ) : (
         <div className="space-y-4">
           <div className="sf-card p-4">
-            <div className="text-[11px] uppercase tracking-wider text-[var(--sf-text-subtle)]">
+            <div className="text-[0.6875rem] uppercase tracking-wider text-[var(--sf-text-subtle)]">
               Klartext-Beschreibung
             </div>
             <div className="mt-1 text-base font-semibold text-[var(--sf-text)]">
@@ -106,27 +105,24 @@ export function CronParserTool() {
             )}
           </div>
 
-          <div className="sf-card overflow-hidden">
-            <div className="border-b border-[var(--sf-border)] bg-[var(--sf-surface-2)] px-4 py-2 text-xs font-semibold text-[var(--sf-text)]">
-              Nächste {result.nextRuns.length} Ausführungszeiten (Lokalzeit)
-            </div>
+          <ToolSection title={`Nächste ${result.nextRuns.length} Ausführungszeiten (Lokalzeit)`}>
             <ul className="divide-y divide-[var(--sf-border)]">
               {result.nextRuns.map((date, idx) => (
                 <li
                   key={date.toISOString()}
-                  className="sf-tabular flex items-center justify-between px-4 py-2.5 text-xs"
+                  className="sf-tabular flex items-center justify-between px-3 py-1.5 text-xs"
                 >
                   <span className="font-mono text-[var(--sf-text-subtle)]">#{idx + 1}</span>
                   <span className="font-mono font-medium text-[var(--sf-text)]">
                     {DATE_FORMATTER.format(date)}
                   </span>
-                  <span className="hidden font-mono text-[11px] text-[var(--sf-text-muted)] sm:inline">
+                  <span className="hidden font-mono text-[0.6875rem] text-[var(--sf-text-muted)] sm:inline">
                     {date.toISOString()}
                   </span>
                 </li>
               ))}
             </ul>
-          </div>
+          </ToolSection>
         </div>
       )}
     </div>

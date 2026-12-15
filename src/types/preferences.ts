@@ -11,4 +11,6 @@ export interface UiPreferences {
   frontpageLayout: FrontpageLayout;
   pinnedToolIds: string[];
   sidebarCollapsed: boolean;
+  /** Optional user zoom multiplier (0.85..1.25, 1.0 = Auto) */
+  uiZoom: number;
 }

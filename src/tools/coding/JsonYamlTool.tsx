@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import yaml from 'js-yaml';
 import { ArrowRightLeft, CheckCircle2, Minimize2, Sparkles, Trash2 } from 'lucide-react';
-import { CopyButton } from '../../components/CopyButton';
+import { CopyButton } from '../../components/ui';
 
 type FormatKind = 'json' | 'yaml';
 
