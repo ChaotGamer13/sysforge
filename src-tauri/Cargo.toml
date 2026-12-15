@@ -1,6 +1,6 @@
 [package]
 name = "sysforge"
-version = "0.1.0"
+version = "0.1.1"
 description = "Datenschutzkonforme, komplett offline-fähige Open-Source-Toolbox für Sysadmin, Networking, Coding & Desktop"
 authors = ["SysForge Contributors"]
 edition = "2021"

@@ -1,6 +1,6 @@
 {
   "name": "sysforge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Datenschutzkonforme, komplett offline-fähige Desktop-Toolbox für Sysadmin-, Networking-, Coding- und Desktop-Utilities.",
   "type": "module",

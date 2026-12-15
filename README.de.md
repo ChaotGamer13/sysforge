@@ -34,6 +34,23 @@
 
 ---
 
+## Portable Editions
+
+Vorgefertigte Portable-Releases (zusätzlich zu Standard-Installern und `SHA256SUMS.txt`) stehen unter [GitHub Releases](https://github.com/ChaotGamer13/sysforge/releases) bereit:
+
+- **Windows (`SysForge_<version>_windows-x64-portable.zip`)**: Entpacken und `sysforge.exe` direkt ohne Installation starten. Bei Start von einem schreibgeschützten Datenträger fallen UI-Präferenzen automatisch auf den flüchtigen RAM-Zustand zurück.
+- **Linux (`SysForge_<version>_linux-x86_64.AppImage`)**: Ausführbar machen und direkt starten:
+  ```bash
+  chmod +x SysForge_*_linux-x86_64.AppImage
+  ./SysForge_*_linux-x86_64.AppImage
+  ```
+- **macOS (`SysForge_<version>_macos-universal-portable.zip`)**: `SysForge.app` entpacken (Universal Apple Silicon + Intel). Da Open-Source-Builds aktuell nicht signiert sind, vor dem ersten Start das Gatekeeper-Quarantäne-Attribut entfernen:
+  ```bash
+  xattr -cr SysForge.app
+  ```
+
+---
+
 ## Entwicklung & Build
 
 ### Voraussetzungen
